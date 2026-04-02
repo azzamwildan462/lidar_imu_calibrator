@@ -11,17 +11,30 @@ lidar_imu_calibrator:
     calibrate_every_n_keyframes: 30
     max_keyframes: 500
 
-    # Scan-to-Submap
     voxel_size: 0.2
-    submap_voxel_size: 0.3
-    submap_size: 20
     gicp_max_corr_dist: 1.5
     gicp_max_iter: 64
     min_range: 0.5
     max_range: 80.0
 
-    # Hand-eye
-    min_omega_norm: 0.005
-    min_pair_rotation_deg: 3.0
+    min_pair_rotation_deg: 1.0
     huber_threshold_deg: 5.0
     max_pair_stride: 7
+
+    # === Solver mode ===
+    # "svd_gtsam"        - v9: SVD + GTSAM path alignment (rotation only)
+    # "svd_ceres_ground" - v10: SVD + Ceres ground constraints (6-DOF)
+    # "auto"             - run both, pick best rotation + Ceres translation
+    solver_mode: "auto"
+
+    # === Feature toggles ===
+    enable_path_alignment: true     # GTSAM dual pose chain (v9)
+    enable_ground_normal: false     # Ground normal → roll/pitch (false for CARLA, true for real vehicle)
+    enable_ground_height: true      # Ground height → translation z
+
+    # === Ground parameters ===
+    imu_sensor_height: 2.0          # MEASURE: height from ground to IMU (meters)
+    ground_ransac_dist: 0.15
+    ground_weight: 5.0
+    height_weight: 10.0
+    omega_weight: 1.0

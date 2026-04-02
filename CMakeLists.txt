@@ -12,19 +12,22 @@ find_package(tf2 REQUIRED)
 find_package(tf2_ros REQUIRED)
 find_package(pcl_conversions REQUIRED)
 find_package(GTSAM REQUIRED)
+find_package(Ceres REQUIRED)
 find_package(Eigen3 REQUIRED)
-find_package(PCL REQUIRED COMPONENTS common filters registration)
+find_package(PCL REQUIRED COMPONENTS common filters registration segmentation sample_consensus)
 
 add_executable(lidar_imu_calibrator_node src/lidar_imu_calibrator.cpp)
 
 target_include_directories(lidar_imu_calibrator_node PRIVATE
   ${GTSAM_INCLUDE_DIR}
+  ${CERES_INCLUDE_DIRS}
   ${EIGEN3_INCLUDE_DIR}
   ${PCL_INCLUDE_DIRS}
 )
 
 target_link_libraries(lidar_imu_calibrator_node
   gtsam
+  ${CERES_LIBRARIES}
   ${PCL_LIBRARIES}
 )
 
