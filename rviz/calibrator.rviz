@@ -1,0 +1,68 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+  - Class: rviz_common/Views
+    Name: Views
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/TF
+      Enabled: true
+      Name: TF
+      Show Arrows: true
+      Show Axes: true
+      Show Names: true
+      Frame Timeout: 15
+      Marker Scale: 0.3
+    - Class: rviz_default_plugins/Path
+      Name: LiDAR Path
+      Enabled: true
+      Topic:
+        Value: /lidar_path
+        Depth: 5
+        Reliability Policy: Reliable
+      Color: 0; 255; 0
+      Line Style:
+        Value: Lines
+      Line Width: 0.05
+      Pose Style: Axes
+      Pose Axes Length: 0.3
+      Pose Axes Radius: 0.03
+    - Class: rviz_default_plugins/Path
+      Name: IMU Path (calibrated)
+      Enabled: true
+      Topic:
+        Value: /imu_path_calibrated
+        Depth: 5
+        Reliability Policy: Reliable
+      Color: 255; 50; 50
+      Line Style:
+        Value: Lines
+      Line Width: 0.05
+      Pose Style: Axes
+      Pose Axes Length: 0.3
+      Pose Axes Radius: 0.03
+    - Class: rviz_default_plugins/Grid
+      Enabled: true
+      Name: Grid
+      Cell Size: 5
+      Plane: XY
+      Plane Cell Count: 20
+      Color: 100; 100; 100
+  Global Options:
+    Fixed Frame: calibration_origin
+    Frame Rate: 30
+  Tools:
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/FocusCamera
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 30
+      Focal Point:
+        X: 0
+        Y: 0
+        Z: 0
+      Near Clip Distance: 0.01
+      Pitch: 0.5
+      Yaw: 0.5

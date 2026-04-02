@@ -1,0 +1,27 @@
+lidar_imu_calibrator:
+  ros__parameters:
+    lidar_topic: "/carla/ego_vehicle/velodyne_top"
+    imu_topic: "/carla/ego_vehicle/imu"
+    lidar_frame: "ego_vehicle/velodyne_top"
+    imu_frame: "ego_vehicle/imu"
+    output_file: "/home/ubuntu/CARLA/sensor_test/lidar_imu_calibration.yaml"
+
+    keyframe_dist: 0.5
+    keyframe_angle: 0.05
+    calibrate_every_n_keyframes: 30
+    max_keyframes: 500
+
+    # Scan-to-Submap
+    voxel_size: 0.2
+    submap_voxel_size: 0.3
+    submap_size: 20
+    gicp_max_corr_dist: 1.5
+    gicp_max_iter: 64
+    min_range: 0.5
+    max_range: 80.0
+
+    # Hand-eye
+    min_omega_norm: 0.005
+    min_pair_rotation_deg: 3.0
+    huber_threshold_deg: 5.0
+    max_pair_stride: 7
